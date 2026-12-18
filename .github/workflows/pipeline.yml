@@ -48,7 +48,7 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -124,7 +124,7 @@ jobs:
     needs: [build-server-image, build-client, build-mock-anthropic-image, build-mock-openai-image]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: "npm"
@@ -259,7 +259,7 @@ jobs:
       # Tag the commit whose versioned image was published, even if main has advanced.
       - name: Create release
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_next_version.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -300,7 +300,7 @@ jobs:
       # Tag the commit whose tested static artifact is attached.
       - name: Create release
         if: steps.get_next_version.outputs.hasNextVersion == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_next_version.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -320,7 +320,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - name: Download tested static client
