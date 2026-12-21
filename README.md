@@ -252,7 +252,11 @@ release name and the shared `.auth` descriptor, passed to both application chart
 Faro's app name and `/_telemetry/collect` path are compiled into the bundle;
 the browser resolves the collector URL against the app origin, not Blob storage.
 There is no global config, bootstrap marker or runtime configuration fetch.
-The deploy script pins published go-app 8.0.0 and static-client-app 5.0.0.
+The deploy script pins published go-app 9.0.0 and static-client-app 5.0.0.
+The go-app chart's HTTPRoute always matches `PathPrefix /api` without a URL
+rewrite, and the server registers its public routes under `/api` itself; the
+chart has no `basePath` value and sets no `BASE_PATH`. The management listener
+(health probes) is reachable only from inside the cluster.
 The client chart owns document authentication and SPA routing. Deployment omits
 `runtimeConfig`; `--reset-values` removes its former response-body middleware.
 The app tests use mock authentication: Playwright supplies profile data and

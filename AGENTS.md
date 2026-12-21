@@ -123,7 +123,9 @@ mutation Origin checks active for proxy-injected bearer requests.
   `/health/readiness` on `MANAGEMENT_PORT`.
 - Images live under `STORAGE_DIRECTORY/images/{uuid}.webp` on a persistent volume.
 - API releases use the shared `mucsi96/go-app` chart (based on `spring-app`),
-  preserving `cooking-pvc` and the workload identity service account. Client
+  preserving `cooking-pvc` and the workload identity service account. Its
+  HTTPRoute always matches `/api` without rewriting, so public Gin routes must
+  keep the `/api` prefix; do not pass `basePath` or read `BASE_PATH`. Client
   releases use `mucsi96/static-client-app` 5.0.0 for documents only. Keep
   `scripts/deploy.sh` aligned with Skeleton's auth/storage contract.
 - Release tags must point at the image's commit: `target_commitish: ${{ github.sha }}`.

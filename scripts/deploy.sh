@@ -34,7 +34,7 @@ echo "Updating Helm repositories..."
 # The shared charts do not bundle Prometheus exporter sidecars or ServiceMonitors.
 helm repo add mucsi96 https://mucsi96.github.io/k8s-helm-charts --force-update
 
-goAppChartVersion=8.0.0
+goAppChartVersion=9.0.0
 staticClientAppChartVersion=5.0.0
 
 helm status "$AUTH_RELEASE" --namespace cooking >/dev/null
@@ -55,7 +55,6 @@ helm upgrade $SERVER_RELEASE_NAME mucsi96/go-app \
     --version $goAppChartVersion \
     --set-string image="$SERVER_IMAGE" \
     --set host=$HOSTNAME \
-    --set basePath=/api \
     --set-json auth="$PROXY_AUTH" \
     --set clientId=$API_CLIENT_ID \
     --set serviceAccountName=cooking-api-workload-identity \
